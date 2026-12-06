@@ -25,7 +25,7 @@ def search(q,k):
         label=resolve(word)
         term=fold(label or word)
         terms.append(term)
-        if label: terms.append(term+'s')
+        if label: terms.extend([term,term,term+'s'])
     query=vec.transform([' '.join(terms)])
     if not query.nnz: return []
     v=model.transform(query)[0]
@@ -35,6 +35,7 @@ def search(q,k):
         if scores[i]<=0: continue
         loc,p=rows[i]
         sentences=re.split(r'(?<=[.?!])\s+',p)
-        best=max(sentences,key=lambda s:sum(t in s.lower().split() for t in terms))
-        hits.append(dict(source=loc,excerpt=best[:800],score=round(float(scores[i]),5)))
+        best=max(sentences,key=lambda s:sum(t in re.findall(r'\w+',s.lower()) for t in terms))
+        start=max(0,p.index(best)-180)
+        hits.append(dict(source=loc,excerpt=p[start:start+800],score=round(float(scores[i]),5)))
     return hits

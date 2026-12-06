@@ -20,3 +20,8 @@ def test_graph():
     assert 'naga' not in client.get('/graph/ulupi').json()['nodes']
     assert client.get('/graph/ulupi?depth=2').json()['nodes']['naga']['distance']==2
     assert client.get('/graph/missing').status_code==404
+
+def test_ask(monkeypatch):
+    import api
+    monkeypatch.setattr(api,'lookup',lambda q,k:[])
+    assert client.post('/ask?q=unanswerable').json()['answer'] is None

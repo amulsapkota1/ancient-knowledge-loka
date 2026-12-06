@@ -24,3 +24,14 @@ def graph(key:str,depth:int=Query(1,ge=1,le=4)):
     if key not in profile['entities']:
         raise HTTPException(404,'Unknown entity')
     return neighborhood(profile,key,depth)
+
+from answer import choose
+
+@app.post('/ask')
+def ask(q:str=Query(min_length=2,max_length=300)):
+    hits=lookup(q,5)
+    try:
+        result=choose(q,hits)
+    except (OSError,ValueError,KeyError,TypeError):
+        return dict(status='model_unavailable',answer=None,sources=hits)
+    return dict(status='selected' if result else 'insufficient_evidence',answer=result,sources=hits)
