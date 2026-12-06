@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>LOKA · Source explorer</title>
+<style>
+body{background:#f7f4eb;color:#173e39;max-width:960px;margin:5vh auto;padding:18px;font:16px/1.6 system-ui}h1{font:42px Georgia;margin:16px 0}small{letter-spacing:3px}button,input,select{font:inherit;padding:9px 14px;border:1px solid #abc5bc;border-radius:10px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:hover{background:#def1e9}section{background:#163f39;color:#fff;padding:22px;border-radius:18px;margin:22px 0}div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:12px 0}b{color:#ffd597}article{font:19px/1.75 Georgia;white-space:pre-wrap}a{color:inherit}
+</style>
+<small>LOKA / MAHABHARATA · 01</small><h1>Explore the names</h1>
+<p>Choose a candidate to follow its connections. Arrows show the direction of each claim. List order alone does not establish kinship.</p>
+<input id=q placeholder="Find a name" aria-label="Find a name"> <select id=pick aria-label="Candidate"></select>
+<label><input type=checkbox id=flag> Flagged only</label>
+<p>Provisional extraction · 102 name candidates for a stated 100 sons. Flags mark local ambiguities. All family links await review.</p><section id=links></section><h2>Source passage</h2><article id=quote></article>
+<a href="https://www.gutenberg.org/ebooks/15474">Ganguli · Project Gutenberg 15474</a>
+<script>
+const [edges,passages]=/*DATA*/;
+const $=id=>document.getElementById(id);
+const nodes=new Map(edges.flatMap(([a,b,c,d,e])=>[[a,b],[d,e]]));
+function show(id){
+ $('links').replaceChildren(); $('quote').textContent='';
+ for(const [a,b,r,d,e,p,f] of edges){
+ if(id!==a&&id!==d)continue;
+ const row=document.createElement('div');
+ for(const k of [a,d]){
+ const btn=document.createElement('button');btn.textContent=nodes.get(k)+' · '+k;
+ btn.onclick=()=>{$('q').value='';$('flag').checked=false;filter(id===k?id:k)};
+ row.append(btn);
+ if(k===a){const rel=document.createElement('b');rel.textContent=' → '+r.replaceAll('_',' ' )+' → ';row.append(rel)}
+ }
+ if(f)row.append('⚑ Review');
+ $('links').append(row);$('quote').textContent=passages[p];
+ }
+ if(!$('links').childElementCount)$('links').textContent='No matching entries';
+}
+function filter(id){
+ $('pick').replaceChildren();
+ for(const [k,v] of nodes){
+ if(!v.toLowerCase().includes($('q').value.toLowerCase()))continue;
+ if($('flag').checked&&!edges.some(x=>x[0]===k&&x[2]!=='listed_before'&&x[6]))continue;
+ $('pick').add(new Option(v+' · '+k,k));
+ }
+ if(id)$('pick').value=id;
+ show($('pick').value);
+}
+$('q').oninput=$('flag').onchange=()=>filter();
+$('pick').onchange=()=>show($('pick').value);filter();
+</script>
