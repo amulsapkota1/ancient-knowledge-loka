@@ -39,3 +39,11 @@ After building the volume, run `uv run python profile_export.py` to regenerate [
 ## Phase 4 • Review and reproduce
 
 Run `uv run python audit.py` to regenerate [the review queue](REVIEW.md). Run `uv run pytest -q` after downloading the source to include both integration tests. Without the download those tests skip. The MIT license covers project code. The third-party editions retain their own terms. The source download, generated databases and local passage viewer stay outside Git.
+
+## Week 2 • candidate explorer
+
+After building volume.sqlite, run `uv run python knowledge.py` for term counts and `uv run python profiles.py` to generate local profiles.json and profiles.html. Open the HTML offline. Select a name, inspect the source context and follow linked targets. Offsets are zero-based, end-exclusive Unicode character positions in normalized blocks.
+
+Capitalization is a discovery heuristic. Fourteen manually mapped search labels cover selected English, IAST and Devanagari forms. This is not general Sanskrit translation or identity resolution. Homonyms, tree names and ordinary capitalized words may match. Only outgoing matches from four narrow English patterns are shown. Scores indicate epithets (1), explicit relations (2), or explicit relations with a recognized target (3). They are not probabilities. No candidate is automatically promoted.
+
+Optional: with Ollama serving qwen2.5-coder:7b locally, run `uv run python local_review.py` for one structured classification example. Agreement on this prompted example is not an accuracy benchmark. The model never writes to the curated graph.

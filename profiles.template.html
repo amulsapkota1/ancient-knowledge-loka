@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>LOKA · Evidence explorer</title>
+<style>
+body{background:#faf7ed;color:#153f39;max-width:920px;margin:5vh auto;padding:20px;font:16px/1.6 system-ui}
+h1{font:42px Georgia;margin:10px 0}button,select{font:inherit;background:white;color:inherit;border:1px solid #9daea8;padding:8px;border-radius:9px;cursor:pointer}
+article{background:white;border-left:4px solid #be8643;padding:16px;margin:16px 0}
+small{letter-spacing:1px}p{font:19px/1.6 Georgia}summary{cursor:pointer}
+</style>
+<small>LOKA / VOLUME I • REVIEW</small><h1>Names and connections</h1>
+<select id=pick aria-label="Choose a name"></select>
+<div id=info></div><main></main><details><summary>Source blocks and offsets</summary><pre></pre></details>
+<script>
+const data=/*DATA*/;
+const pick=document.querySelector('select'),main=document.querySelector('main');
+for(const k in data)pick.add(new Option(k,k));
+function show(k){
+ pick.value=k;main.replaceChildren();
+ const d=data[k];
+ document.querySelector('#info').textContent=d.forms.join(' · ')+' | '+d.mentions.length+' mentions · '+d.claims.length+' provisional claims';
+ document.querySelector('pre').textContent=d.mentions.map(m=>m.join('  ')).join('\n');
+ for(const r of d.claims){
+ const box=document.createElement('article'),btn=document.createElement('button');
+ box.append(k+' → '+r.relation.replaceAll('_',' ')+' → ');
+ btn.textContent=r.target;
+ const next=Object.keys(data).find(n=>n===r.target||data[n].forms.includes(r.target));
+ if(next){btn.onclick=()=>show(next);box.append(btn)}else box.append(r.target);
+ const p=document.createElement('p');p.textContent=r.context;
+ box.append(p,r.source+' · Evidence specificity '+r.support+'/3 · Needs review');main.append(box)
+ }
+ if(!d.claims.length)main.textContent='No outgoing rule matches. Expand the source list to inspect mentions.';
+}
+pick.onchange=()=>show(pick.value);show('Kauravya');
+</script>

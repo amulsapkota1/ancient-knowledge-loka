@@ -17,3 +17,9 @@ def test_rules():
     rows=list(extract(p))
     assert [r['target'] for r in rows]==['Kauravya','mighty']
     assert all(p[r['start']:r['end']]==r['anchor'] for r in rows)
+
+def test_profile():
+    from profiles import build
+    d=build([('example','Kauravya, the king of the Nagas')])
+    assert d['Nāga']['mentions'][0][-1]=='Nagas'
+    assert d['Kauravya']['claims'][0]['status']=='needs_review'
