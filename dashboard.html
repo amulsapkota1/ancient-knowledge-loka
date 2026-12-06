@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>LOKA · Passage desk</title>
+<style>
+body{margin:4vw auto;padding:0 5%;max-width:1120px;background:#f6f3e9;color:#143d36;font:16px/1.55 system-ui}
+h1,h2{font:normal 38px Georgia;margin:12px 0}h2{font-size:25px}
+header,form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bbc8bd}
+input,button,select{padding:12px;border:1px solid #bcc9bd;border-radius:7px;background:white;color:inherit;font:inherit;max-width:100%}
+input{flex:1;min-width:170px}button{background:#164d42;color:white;cursor:pointer}button:hover{background:#8d4528}
+main{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:22px}article,aside{padding:20px;background:#fffdf8;border-radius:12px;margin-bottom:12px}aside{align-self:start}
+p{font:18px/1.6 Georgia}a{color:inherit}small{letter-spacing:2px}details{margin-top:12px}summary{cursor:pointer;color:#914620}
+@media(max-width:740px){main{display:flex;flex-direction:column}aside{order:-1;width:90%}}
+</style>
+<header><small>LOKA / MAHABHARATA · VOL. 1</small><a href="/docs">API reference ↗</a></header>
+<h1>Explore the passages</h1>
+<form><input aria-label="Question" id=q required maxlength=300 value="Who is the father of Ulupi?"><button>Search</button><button value=ask>Ask locally</button></form>
+<main><section><h2 id=statusLine>Passages</h2><div id=results></div></section>
+<aside><small>CURATED GRAPH</small><h2>Connections</h2><select id=entity aria-label="Entity"></select><div id=edges></div></aside></main>
+<script>
+const el=id=>document.getElementById(id);
+async function get(url,method='GET'){
+ const r=await fetch(url,{method});if(!r.ok)throw Error('Request failed · '+r.status);return r.json()
+}
+function cite(box,id){
+ const d=document.createElement('details'),s=document.createElement('summary');s.textContent=id;d.append(s);box.append(d);
+ d.ontoggle=async()=>{if(d.open&&d.children.length===1){const p=document.createElement('p');d.append(p);try{p.textContent=(await get('/passage/'+id)).text}catch(e){p.textContent=e.message}}}
+}
+let serial=0;
+async function run(ask){
+ const n=++serial;el('results').replaceChildren();el('statusLine').textContent=ask?'Checking evidence…':'Searching…';
+ try{
+ const data=await get((ask?'/ask':'/search')+'?q='+encodeURIComponent(el('q').value),ask?'POST':'GET');
+ if(n!==serial)return;
+ el('statusLine').textContent=ask?({curated:'Curated passage',selected:'Model-selected passage',model_unavailable:'Model unavailable · search results',insufficient_evidence:'Insufficient evidence · related results'})[data.status]:data.length+' passage matches';
+ const rows=ask?(data.answer?[data.answer]:data.sources):data;
+ for(const r of rows){const a=document.createElement('article'),p=document.createElement('p');p.textContent=r.excerpt;a.append(p);cite(a,r.source);el('results').append(a)}
+ }catch(e){if(n===serial)el('statusLine').textContent=e.message}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();run(e.submitter?.value==='ask')};
+async function init(){
+ const nodes=await get('/entities'),pick=el('entity');
+ for(const [id,v] of Object.entries(nodes))pick.add(new Option(v.label,id));
+ async function draw(){
+ const key=pick.value,g=await get('/graph/'+key);if(key!==pick.value)return;
+ el('edges').replaceChildren();
+ for(const r of g.edges){
+ const a=document.createElement('article'),b=document.createElement('button'),other=r.subject===key?r.object:r.subject;
+ b.textContent=nodes[other].label;b.onclick=()=>{pick.value=other;draw()};
+ a.append((r.subject===key?'→ ':'← ')+r.relation.replaceAll('_',' ')+' ',b);cite(a,r.evidence);el('edges').append(a)}
+ if(!g.edges.length)el('edges').textContent='No curated connections yet.'
+ }
+ pick.onchange=draw;pick.value='ulupi';await draw()
+}
+init();run(false)
+</script>

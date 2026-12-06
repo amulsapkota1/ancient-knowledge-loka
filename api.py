@@ -30,6 +30,16 @@ from answer import choose
 @app.post('/ask')
 def ask(q:str=Query(min_length=2,max_length=300)):
     hits=lookup(q,5)
+    import re
+    match=re.fullmatch(r"who is (?:the )?father of (\w+)\??",q.strip(),re.I)
+    if match:
+        for c in profile['claims']:
+            if c['relation']!='child_of' or profile['entities'][c['subject']]['label'].casefold()!=match[1].casefold():
+                continue
+            text=passage(c['evidence'])['text']
+            # The generic child_of edge alone does not establish gender.
+            if c['subject']=='ulupi' and c['object']=='kauravya' and 'daughter of that Kauravya' in text:
+                return dict(status='curated',answer=dict(source=c['evidence'],excerpt=text),sources=hits)
     try:
         result=choose(q,hits)
     except (OSError,ValueError,KeyError,TypeError):
@@ -62,3 +72,9 @@ def entities():
 @app.get('/relationships')
 def relationships():
     return profile['claims']
+
+from fastapi.responses import FileResponse
+
+@app.get('/',include_in_schema=False)
+def dashboard():
+    return FileResponse(ROOT/'dashboard.html')

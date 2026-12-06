@@ -47,3 +47,11 @@ After building volume.sqlite, run `uv run python knowledge.py` for term counts a
 Capitalization is a discovery heuristic. Fourteen manually mapped search labels cover selected English, IAST and Devanagari forms. This is not general Sanskrit translation or identity resolution. Homonyms, tree names and ordinary capitalized words may match. Only outgoing matches from four narrow English patterns are shown. Scores indicate epithets (1), explicit relations (2), or explicit relations with a recognized target (3). They are not probabilities. No candidate is automatically promoted.
 
 Optional: with Ollama serving qwen2.5-coder:7b locally, run `uv run python local_review.py` for one structured classification example. Agreement on this prompted example is not an accuracy benchmark. The model never writes to the curated graph.
+
+## Week 3 • local passage desk
+
+Run `uv sync --locked`, build volume.sqlite as above, then run `uv run uvicorn api:app --host 127.0.0.1 --port 8765`. Visit http://127.0.0.1:8765/ or /docs. Keep this unauthenticated service on loopback.
+
+Search builds a 96-component truncated SVD index in memory on first use. It combines latent similarity with TF-IDF. Restart after rebuilding the corpus. Scores rank passages and do not measure truth. Graph traversal uses undirected distance and returns directed claims from naga.json only.
+
+POST /ask?q=... returns source text. One curated Ulupi family question has a dedicated evidence lookup. Other questions use optional local Ollama qwen2.5-coder:7b to select a passage or abstain. Selection can be wrong. Search results remain available when the model is offline. Locators open the full local block.

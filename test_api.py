@@ -34,3 +34,11 @@ def test_citations():
 def test_game():
     nodes=client.get('/entities').json()
     assert all(r['subject'] in nodes and r['object'] in nodes for r in client.get('/relationships').json())
+
+def test_dashboard():
+    assert 'Explore the passages' in client.get('/').text
+
+@corpus
+def test_family():
+    r=client.post('/ask',params={'q':'Who is the father of Ulupi?'}).json()
+    assert 'daughter of that Kauravya' in r['answer']['excerpt']
