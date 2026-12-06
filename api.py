@@ -16,3 +16,11 @@ def lookup(q:str=Query(min_length=1,max_length=300), limit:int=Query(5,ge=1,le=1
     if not health()['corpus']:
         raise HTTPException(503,'Run python corpus.py first')
     return search(q,limit)
+
+from traversal import neighborhood
+
+@app.get('/graph/{key}')
+def graph(key:str,depth:int=Query(1,ge=1,le=4)):
+    if key not in profile['entities']:
+        raise HTTPException(404,'Unknown entity')
+    return neighborhood(profile,key,depth)

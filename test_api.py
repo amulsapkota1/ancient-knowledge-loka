@@ -15,3 +15,8 @@ def test_search():
     assert client.get('/search',params={'q':'Ulupi Kauravya'}) .json()[0]['source'].startswith('pg15474:1:CCXVI:')
     assert client.get('/search?q=zzzzxxxyyy').json()==[]
     assert client.get('/search?q=a&limit=0').status_code==422
+
+def test_graph():
+    assert 'naga' not in client.get('/graph/ulupi').json()['nodes']
+    assert client.get('/graph/ulupi?depth=2').json()['nodes']['naga']['distance']==2
+    assert client.get('/graph/missing').status_code==404
