@@ -1,0 +1,8 @@
+.cache/
+.venv/
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/pg15474.txt
+graph.html

@@ -1,0 +1,8 @@
+{
+ "entities":{"serpents":["Serpents","group"],"sesha":["Sesha","individual"],"vasuki":["Vasuki","individual"],"airavata_serpent":["Airavata","individual"],"takshaka":["Takshaka","individual"],"karkotaka":["Karkotaka","individual"]},
+ "passages":[
+ {"id":"birth","source":"ista","locator":"Adi Parva XXXV, Sauti, opening birth sequence","excerpt":"Sesha was born first, and then Vasuki."},
+ {"id":"list","source":"ista","locator":"Adi Parva XXXV, Sauti, principal snakes list, first five names","excerpt":"(Then were born) Airavata, Takshaka, Karkotaka"}
+ ],
+ "claims":[["sesha","born_before","vasuki","birth"],["sesha","listed_as","serpents","birth"],["vasuki","listed_as","serpents","birth"],["airavata_serpent","listed_as","serpents","list"],["takshaka","listed_as","serpents","list"],["karkotaka","listed_as","serpents","list"]]
+}
