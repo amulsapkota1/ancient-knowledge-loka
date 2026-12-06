@@ -35,3 +35,7 @@ The current two rules cover only Adi XXXV and CXVII. listed_as links a mention t
 In Adi Parva CCXVI, Ulupi identifies her father Kauravya as a Nāga of Airavata’s lineage. The narrator describes him as king of the Nāgas. Section III mentions a region associated with the Nāgas. These passages give us a community, a lineage and a place. They do not establish a universal appearance, lifespan or set of powers.
 
 After building the volume, run `uv run python profile_export.py` to regenerate [the offline game profile](naga.json) from [the ontology](data/ontology.json). A locator such as pg15474:I:CCXVI:4 means Gutenberg 15474, book I, section CCXVI, fourth local block. Each relationship has typed endpoints and a checked text anchor. Anchors prove the passage is present, not that an interpretation is definitive. The six group records are vocabulary entries, not six complete profiles. Unknown attributes are intentionally unassigned. The Airavata lineage reference remains separate from the serpent list.
+
+## Phase 4 • Review and reproduce
+
+Run `uv run python audit.py` to regenerate [the review queue](REVIEW.md). Run `uv run pytest -q` after downloading the source to include both integration tests. Without the download those tests skip. The MIT license covers project code. The third-party editions retain their own terms. The source download, generated databases and local passage viewer stay outside Git.

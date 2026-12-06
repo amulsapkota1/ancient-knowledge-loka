@@ -17,3 +17,5 @@ def test_volume(tmp_path,monkeypatch):
         assert db.execute('select count(*) from edge join passage on pid=passage.rowid where instr(body,name)>0').fetchone()[0]==356
         assert db.execute("select count(distinct src) from edge where name='Karna' and review=1").fetchone()[0]==2
         assert not db.execute("select 1 from passage where body='FOOTNOTES'").fetchall()
+        from audit import report
+        assert report(db)==(Path(__file__).parent/'REVIEW.md').read_text()
