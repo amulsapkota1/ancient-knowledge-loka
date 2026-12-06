@@ -35,3 +35,22 @@ def ask(q:str=Query(min_length=2,max_length=300)):
     except (OSError,ValueError,KeyError,TypeError):
         return dict(status='model_unavailable',answer=None,sources=hits)
     return dict(status='selected' if result else 'insufficient_evidence',answer=result,sources=hits)
+
+import sqlite3
+
+@app.get('/passage/{locator}')
+def passage(locator:str):
+    try:
+        edition,b,s,n=locator.split(':')
+        book={'I':1,'II':2,'III':3,'1':1,'2':2,'3':3}[b]
+        if edition!='pg15474' or not n.isdecimal() or len(n)>8:
+            raise ValueError
+    except (KeyError,ValueError):
+        raise HTTPException(400,'Invalid locator')
+    if not health()['corpus']:
+        raise HTTPException(503,'Build corpus first')
+    with sqlite3.connect((ROOT/'volume.sqlite').as_uri()+'?mode=ro',uri=True) as db:
+        rows=db.execute('select body from passage where book=? and section=? and n=?',(book,s,int(n))).fetchall()
+    if len(rows)!=1:
+        raise HTTPException(404,'Missing or ambiguous block')
+    return dict(text=rows[0][0],source=profile['source'],locator=locator)

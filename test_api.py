@@ -25,3 +25,8 @@ def test_ask(monkeypatch):
     import api
     monkeypatch.setattr(api,'lookup',lambda q,k:[])
     assert client.post('/ask?q=unanswerable').json()['answer'] is None
+
+@corpus
+def test_citations():
+    for b in ['I','1']:
+        assert 'daughter of that Kauravya' in client.get(f'/passage/pg15474:{b}:CCXVI:4').json()['text']
