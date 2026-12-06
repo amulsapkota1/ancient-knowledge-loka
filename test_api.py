@@ -30,3 +30,7 @@ def test_ask(monkeypatch):
 def test_citations():
     for b in ['I','1']:
         assert 'daughter of that Kauravya' in client.get(f'/passage/pg15474:{b}:CCXVI:4').json()['text']
+
+def test_game():
+    nodes=client.get('/entities').json()
+    assert all(r['subject'] in nodes and r['object'] in nodes for r in client.get('/relationships').json())

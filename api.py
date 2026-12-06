@@ -54,3 +54,11 @@ def passage(locator:str):
     if len(rows)!=1:
         raise HTTPException(404,'Missing or ambiguous block')
     return dict(text=rows[0][0],source=profile['source'],locator=locator)
+
+@app.get('/entities')
+def entities():
+    return profile['entities']
+
+@app.get('/relationships')
+def relationships():
+    return profile['claims']
