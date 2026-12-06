@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kinds": ["group","individual","place","realm","event","concept","attribute"],
+  "groups": {
+    "naga": ["Nāga","Nagas","I",41],
+    "manava": ["Mānava","Manavas","LXXV",3],
+    "deva": ["Deva","Devas","III",13],
+    "asura": ["Asura","Asuras","CLXXXIX",2],
+    "yaksha": ["Yaksha","Yakshas","I",41],
+    "rakshasa": ["Rakshasa","Rakshasas","CCXXIX",2]
+  },
+  "entities": {
+    "kauravya":["Kauravya","individual"],
+    "ulupi":["Ulupi","individual"],
+    "airavata_line":["Airavata","individual"],
+    "ganges":["Ganges","place"],
+    "naga_region":["Region of the Nagas","realm"],
+    "encounter":["Ulupi meets Arjuna","event"],
+    "arjuna":["Arjuna","individual"]
+  },
+  "relations": {
+    "member_of":["individual","group"],
+    "rules":["individual","group"],
+    "child_of":["individual","individual"],
+    "descended_from":["individual","individual"],
+    "associated_with":["group","realm"],
+    "participates_in":["individual","event"],
+    "begins_at":["event","place"]
+  },
+  "claims": [
+    ["kauravya","member_of","naga","CCXVI",4,"Naga of the name of Kauravya"],
+    ["kauravya","rules","naga","CCXVI",3,"Kauravya, the king of the Nagas"],
+    ["ulupi","child_of","kauravya","CCXVI",4,"daughter of that Kauravya, and my name is Ulupi"],
+    ["kauravya","descended_from","airavata_line","CCXVI",4,"Kauravya, born in the line of Airavata"],
+    ["naga","associated_with","naga_region","III",40,"region of the Nagas"],
+    ["ulupi","participates_in","encounter","CCXVI",3,"bottom of the water by Ulupi"],
+    ["arjuna","participates_in","encounter","CCXVI",3,"Arjuna saw there"],
+    ["encounter","begins_at","ganges","CCXVI",3,"into the Ganges"]
+  ]
+}

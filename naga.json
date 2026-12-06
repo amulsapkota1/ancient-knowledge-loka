@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "source": {
+    "id": "pg15474",
+    "edition": "Ganguli, Mahabharata Vol. 1, English",
+    "url": "https://www.gutenberg.org/ebooks/15474",
+    "rights": "Catalog lists US public domain. Review Gutenberg terms and target territories before distribution."
+  },
+  "focus": "naga",
+  "entities": {
+    "kauravya": {
+      "label": "Kauravya",
+      "kind": "individual"
+    },
+    "ulupi": {
+      "label": "Ulupi",
+      "kind": "individual"
+    },
+    "airavata_line": {
+      "label": "Airavata",
+      "kind": "individual"
+    },
+    "ganges": {
+      "label": "Ganges",
+      "kind": "place"
+    },
+    "naga_region": {
+      "label": "Region of the Nagas",
+      "kind": "realm"
+    },
+    "encounter": {
+      "label": "Ulupi meets Arjuna",
+      "kind": "event"
+    },
+    "arjuna": {
+      "label": "Arjuna",
+      "kind": "individual"
+    },
+    "naga": {
+      "label": "Nāga",
+      "kind": "group",
+      "edition_term": "Nagas",
+      "mention": "pg15474:I:I:41"
+    },
+    "manava": {
+      "label": "Mānava",
+      "kind": "group",
+      "edition_term": "Manavas",
+      "mention": "pg15474:I:LXXV:3"
+    },
+    "deva": {
+      "label": "Deva",
+      "kind": "group",
+      "edition_term": "Devas",
+      "mention": "pg15474:I:III:13"
+    },
+    "asura": {
+      "label": "Asura",
+      "kind": "group",
+      "edition_term": "Asuras",
+      "mention": "pg15474:I:CLXXXIX:2"
+    },
+    "yaksha": {
+      "label": "Yaksha",
+      "kind": "group",
+      "edition_term": "Yakshas",
+      "mention": "pg15474:I:I:41"
+    },
+    "rakshasa": {
+      "label": "Rakshasa",
+      "kind": "group",
+      "edition_term": "Rakshasas",
+      "mention": "pg15474:I:CCXXIX:2"
+    }
+  },
+  "claims": [
+    {
+      "subject": "kauravya",
+      "relation": "member_of",
+      "object": "naga",
+      "evidence": "pg15474:I:CCXVI:4"
+    },
+    {
+      "subject": "kauravya",
+      "relation": "rules",
+      "object": "naga",
+      "evidence": "pg15474:I:CCXVI:3"
+    },
+    {
+      "subject": "ulupi",
+      "relation": "child_of",
+      "object": "kauravya",
+      "evidence": "pg15474:I:CCXVI:4"
+    },
+    {
+      "subject": "kauravya",
+      "relation": "descended_from",
+      "object": "airavata_line",
+      "evidence": "pg15474:I:CCXVI:4"
+    },
+    {
+      "subject": "naga",
+      "relation": "associated_with",
+      "object": "naga_region",
+      "evidence": "pg15474:I:III:40"
+    },
+    {
+      "subject": "ulupi",
+      "relation": "participates_in",
+      "object": "encounter",
+      "evidence": "pg15474:I:CCXVI:3"
+    },
+    {
+      "subject": "arjuna",
+      "relation": "participates_in",
+      "object": "encounter",
+      "evidence": "pg15474:I:CCXVI:3"
+    },
+    {
+      "subject": "encounter",
+      "relation": "begins_at",
+      "object": "ganges",
+      "evidence": "pg15474:I:CCXVI:3"
+    }
+  ],
+  "unknown_attributes": [
+    "universal appearance",
+    "lifespan",
+    "inherent abilities"
+  ]
+}

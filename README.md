@@ -29,3 +29,9 @@ Open graph.html locally. The build checks the original bytes against data/checks
 Use individual, group, place, realm, event, concept and attribute as separate entity kinds. Keep source, passage and mention separate from entities. A mention becomes a canonical individual only after identity review. Reserve member_of, parent_of, located_in, participates_in and has_attribute for supported claims. Keep game mechanics out of this corpus.
 
 The current two rules cover only Adi XXXV and CXVII. listed_as links a mention to the serpent list, son_of is provisional, and listed_before connects neighboring extracted entries only. The 102 son candidates disagree with the text's 100. Review repeated Karna and Mahavahu, Duhsala, adjacent names without punctuation and the serpent entry Kamvala Aswatara. Do not publish the candidates as verified genealogy. The two source sites share transcription history and matching excerpts are not independent corroboration.
+
+## Phase 3 • What is a Nāga in this edition?
+
+In Adi Parva CCXVI, Ulupi identifies her father Kauravya as a Nāga of Airavata’s lineage. The narrator describes him as king of the Nāgas. Section III mentions a region associated with the Nāgas. These passages give us a community, a lineage and a place. They do not establish a universal appearance, lifespan or set of powers.
+
+After building the volume, run `uv run python profile_export.py` to regenerate [the offline game profile](naga.json) from [the ontology](data/ontology.json). A locator such as pg15474:I:CCXVI:4 means Gutenberg 15474, book I, section CCXVI, fourth local block. Each relationship has typed endpoints and a checked text anchor. Anchors prove the passage is present, not that an interpretation is definitive. The six group records are vocabulary entries, not six complete profiles. Unknown attributes are intentionally unassigned. The Airavata lineage reference remains separate from the serpent list.
